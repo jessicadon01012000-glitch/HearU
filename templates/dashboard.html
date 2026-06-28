@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HearU</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        HearU
+    </div>
+
+    <ul class="menu">
+        <li><a href="/dashboard">Trang chủ</a></li>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Đặt lịch</a></li>
+        <li><a href="#">Trợ giúp</a></li>
+        <li><a href="#">Liên hệ</a></li>
+    </ul>
+
+    <div class="user-menu">
+
+        <div class="avatar">
+            {{ username[0]|upper }}
+        </div>
+
+        <span>{{ username }}</span>
+
+        <a href="/logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="left">
+
+        <h1>Xin chào, {{ nickname }}</h1>
+
+        <p>Chúng tôi rất vui vì bạn đã ở đây.</p>
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>Lịch hẹn sắp tới</h2>
+
+                <button>Đặt lịch mới</button>
+
+            </div>
+
+            <div class="appointment">
+
+                <div class="icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </div>
+
+                <div class="info">
+
+                    <h3>Chưa có lịch hẹn</h3>
+
+                    <p>Bạn chưa đặt lịch trò chuyện nào.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="time-card">
+
+            <h3>Số phút còn lại</h3>
+
+            <h1>120 phút</h1>
+
+        </div>
+
+        <div class="buy-card">
+
+            <h2>Cần thêm thời gian?</h2>
+
+            <p>Mua thêm phút để trò chuyện lâu hơn.</p>
+
+            <button>Mua thêm phút</button>
+
+        </div>
+
+        <div class="notice">
+
+            <h3>Lưu ý quan trọng</h3>
+
+            <p>
+                Nội dung trò chuyện sẽ không được lưu sau khi kết thúc phiên.
+            </p>
+
+            <hr>
+
+            <h4>Chính sách hủy lịch hẹn</h4>
+
+            <p>
+                Hủy trước 24 giờ sẽ được hoàn phút.
+            </p>
+
+            <p>
+                Hủy trong vòng 24 giờ sẽ không được hoàn.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

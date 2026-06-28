@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký HearU</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-icon">
+        <i class="fa-solid fa-user-plus"></i>
+    </div>
+
+    <h1>Đăng ký</h1>
+
+    <p class="subtitle">
+        Tạo tài khoản HearU
+    </p>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <label>Biệt danh</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input
+                        type="text"
+                        name="nickname"
+                        placeholder="Ví dụ: Mây Trắng"
+                        required>
+            </div>
+
+            <label>Email</label>
+
+            <div class="input-box">
+                <i class="fa-regular fa-envelope"></i>
+                <input
+                        type="email"
+                        name="email"
+                        placeholder="ban@example.com"
+                        required>
+            </div>
+
+            <label>Mật khẩu</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input
+                        type="password"
+                        name="password"
+                        placeholder="********"
+                        required>
+            </div>
+
+            <label>Nhập lại mật khẩu</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input
+                        type="password"
+                        name="confirm_password"
+                        placeholder="********"
+                        required>
+            </div>
+
+            <div style="margin:20px 0">
+
+                <input
+                        type="checkbox"
+                        id="agree"
+                        name="agree"
+                        required>
+
+                <label for="agree">
+                    Tôi đồng ý với
+                    <a href="/terms" target="_blank">
+                        Điều khoản sử dụng
+                    </a>
+                </label>
+
+            </div>
+
+            <button
+                    class="login-btn"
+                    type="submit">
+
+                Đăng ký
+
+            </button>
+
+        </form>
+
+        <div class="register-link">
+
+            Đã có tài khoản?
+
+            <a href="/login">
+
+                Đăng nhập
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

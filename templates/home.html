@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HearU - Lắng nghe để chữa lành</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#ffffff;
+    color:#333;
+}
+
+nav{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 80px;
+
+    border-bottom:1px solid #eeeeee;
+
+    background:white;
+
+    position:sticky;
+    top:0;
+
+    z-index:999;
+
+}
+
+.logo{
+
+    font-size:30px;
+    font-weight:bold;
+
+    color:#7c3aed;
+
+}
+
+.menu{
+
+    display:flex;
+    gap:30px;
+
+}
+
+.menu a{
+
+    text-decoration:none;
+    color:#555;
+
+    transition:.3s;
+
+}
+
+.menu a:hover{
+
+    color:#7c3aed;
+
+}
+
+.btn{
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    display:inline-block;
+
+    transition:.3s;
+
+}
+
+.btn-primary{
+
+    background:linear-gradient(90deg,#9333ea,#3b82f6);
+
+    color:white;
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.btn-secondary{
+
+    background:white;
+
+    border:1px solid #cccccc;
+
+    color:#333;
+
+}
+
+.btn-secondary:hover{
+
+    background:#f7f7f7;
+
+}
+
+.hero{
+
+    background:#f7f4ff;
+
+    text-align:center;
+
+    padding:120px 20px;
+
+}
+
+.hero h1{
+
+    font-size:60px;
+
+    margin-bottom:25px;
+
+    line-height:1.3;
+
+}
+
+.hero p{
+
+    max-width:750px;
+
+    margin:auto;
+
+    color:#666;
+
+    line-height:1.9;
+
+    font-size:18px;
+
+}
+
+.buttons{
+
+    margin-top:40px;
+
+}
+
+.buttons a{
+
+    margin:0 10px;
+
+}
+
+.features{
+
+    max-width:1200px;
+
+    margin:80px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+    padding:0 20px;
+
+}
+
+.card{
+
+    border:1px solid #ececec;
+
+    border-radius:16px;
+
+    padding:35px;
+
+    transition:.3s;
+
+    background:white;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.card h3{
+
+    margin-bottom:15px;
+
+    color:#7c3aed;
+
+}
+
+.card p{
+
+    line-height:1.8;
+
+    color:#666;
+
+}
+
+.footer-cta{
+
+    background:#f7f4ff;
+
+    text-align:center;
+
+    padding:100px 20px;
+
+}
+
+.footer-cta h2{
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+}
+
+.footer-cta p{
+
+    color:#666;
+
+    margin-bottom:35px;
+
+}
+
+@media(max-width:768px){
+
+nav{
+
+padding:20px;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.menu{
+
+display:none;
+
+}
+
+.hero h1{
+
+font-size:38px;
+
+}
+
+.hero p{
+
+font-size:16px;
+
+}
+
+.features{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+HearU
+</div>
+
+<div class="menu">
+
+<a href="/">Trang chủ</a>
+
+<a href="#features">Cách hoạt động</a>
+
+<a href="#story">Câu chuyện</a>
+
+<a href="#support">Trợ giúp</a>
+
+</div>
+
+<div>
+
+{% if session.get("user_id") %}
+
+<a href="/dashboard" class="btn btn-primary">
+
+Trang cá nhân
+
+</a>
+
+<a href="/logout" class="btn btn-secondary">
+
+Đăng xuất
+
+</a>
+
+{% else %}
+
+<a href="/login" class="btn btn-secondary">
+
+Đăng nhập
+
+</a>
+
+<a href="/register" class="btn btn-primary">
+
+Đăng ký
+
+</a>
+
+{% endif %}
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>
+
+Nơi bạn có thể tâm sự
+<br>
+một cách an toàn và ẩn danh
+
+</h1>
+
+<p>
+
+Chúng tôi ở đây để lắng nghe.
+
+Một không gian yên tĩnh,
+không phán xét,
+với những người thật sự quan tâm.
+
+Không AI.
+Không lưu trữ nội dung trò chuyện.
+
+</p>
+
+<div class="buttons">
+
+<a href="/login" class="btn btn-primary">
+
+Bắt đầu ngay
+
+</a>
+
+<a href="/login" class="btn btn-secondary">
+
+Đăng nhập
+
+</a>
+
+</div>
+
+</section>
+
+<section class="features" id="features">
+
+<div class="card">
+
+<h3>
+100% Con người thật
+</h3>
+
+<p>
+
+Bạn sẽ được lắng nghe bởi những người thật sự quan tâm.
+Không phải AI hay chatbot.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Ẩn danh hoàn toàn
+</h3>
+
+<p>
+
+Không yêu cầu tên thật.
+
+Không yêu cầu chia sẻ thông tin cá nhân.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+Xóa sau phiên
+</h3>
+
+<p>
+
+Toàn bộ nội dung cuộc trò chuyện sẽ được xóa sau khi kết thúc.
+
+</p>
+
+</div>
+
+</section>
+
+<section class="footer-cta" id="story">
+
+    <h2>Sẵn sàng được lắng nghe?</h2>
+
+    <p>
+        Tham gia HearU ngay hôm nay và kết nối với những người lắng nghe chân thành.
+    </p>
+
+    <a href="/login" class="btn btn-primary">
+        Bắt đầu ngay
+    </a>
+
+</section>
+
+<footer id="support" style="background:#1f2937;color:white;padding:60px 20px;">
+
+    <div style="max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;">
+
+        <div>
+
+            <h2 style="margin-bottom:20px;color:white;">
+                HearU
+            </h2>
+
+            <p style="line-height:1.8;color:#d1d5db;">
+                HearU là nơi dành những người cần được lắng nghe với những người lắng nghe thật sự bằng hình thức trò chuyện văn bản, bảo mật và ẩn danh.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3 style="margin-bottom:20px;">
+                Liên kết
+            </h3>
+
+            <p><a href="/" style="color:#d1d5db;text-decoration:none;">Trang chủ</a></p>
+
+            <br>
+
+            <p><a href="/login" style="color:#d1d5db;text-decoration:none;">Đăng nhập</a></p>
+
+            <br>
+
+            <p><a href="/register" style="color:#d1d5db;text-decoration:none;">Đăng ký</a></p>
+
+        </div>
+
+        <div>
+
+            <h3 style="margin-bottom:20px;">
+                Cam kết
+            </h3>
+
+            <p style="line-height:1.8;color:#d1d5db;">
+
+                ✓ Không sử dụng AI để lắng nghe.
+
+                <br><br>
+
+                ✓ Không lưu nội dung cuộc trò chuyện.
+
+                <br><br>
+
+                ✓ Bảo mật thông tin người dùng.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr style="margin:40px 0;border:0;border-top:1px solid #374151;">
+
+    <div style="text-align:center;color:#9ca3af;">
+
+        HearU
+
+    </div>
+
+</footer>
+
+</body>
+</html>
